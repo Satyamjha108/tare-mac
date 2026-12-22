@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <script>
+      try {
+        const s = localStorage.getItem("tare-color-scheme");
+        if (s === "light" || s === "dark") {
+          document.querySelector('meta[name="color-scheme"]').content = s;
+          document.documentElement.dataset.theme = s;
+        }
+      } catch {}
+    </script>
+    <title>Tare Suite — Offline Storage Cleaner for macOS, iPhone &amp; Android</title>
+    <meta
+      name="description"
+      content="Subtract the dead weight from your Mac, iPhone, and Android. Zero-dependency, 100% offline, Trash-first storage cleaner suite built for developers and local AI users."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Tare Suite — Offline Storage Cleaner for macOS, iPhone & Android" />
+    <meta
+      property="og:description"
+      content="Reclaimed ~70 GiB on an Apple Silicon Mac. Native SwiftUI, Ollama duplicate blob auditor, Space Lens sunburst, Tare Pocket (iOS), and Tare Droid (Android)."
+    />
+    <meta property="og:image" content="./assets/hero-tare-suite.jpg" />
+    <link rel="icon" type="image/png" href="./assets/icon-tare-mac.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+    <div class="ambient" aria-hidden="true">
+      <div class="orb orb-emerald"></div>
+      <div class="orb orb-indigo"></div>
+      <div class="orb orb-lime"></div>
+    </div>
+    <div class="grid-overlay" aria-hidden="true"></div>
+
+    <!-- Floating Glass Pill Header -->
+    <header class="topbar">
+      <div class="topbar-inner glass">
+        <a href="#top" class="brand">
+          <img src="./assets/icon-tare-mac.png" alt="" width="24" height="24" class="brand-icon" />
+          <span>Tare Suite</span>
+          <span class="ver mono">v1.1.0</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#suite">Suite</a>
+          <a href="#lens">Space Lens</a>
+          <a href="#cli">CLI &amp; AI</a>
+          <a href="#security">Security</a>
+          <a href="#compare">Compare</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button type="button" id="theme-toggle" class="icon-btn" aria-label="Toggle color theme" title="Toggle theme">
+            <span class="t-dark" aria-hidden="true">☀</span>
+            <span class="t-light" aria-hidden="true">☾</span>
+          </button>
+          <a href="https://github.com/Satyamjha108/tare-mac" target="_blank" rel="noopener noreferrer" class="btn-ghost mono">GitHub</a>
+          <a href="#download" class="btn-primary-sm">Download</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="container">
+      <!-- HERO -->
+      <section class="hero reveal">
+        <div class="hero-pill mono">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>100% offline · zero telemetry · zero external deps · MIT</span>
+        </div>
+
+        <h1 class="hero-title">
+          Subtract the dead weight<br />
+          <span class="grad-text">from every device you own.</span>
+        </h1>
+
+        <p class="hero-sub">
+          Generic cleaners charge \$40/yr and stop at browser caches.
+          <strong>Tare</strong> catches hidden Ollama GGUF duplicates, LM Studio internals, orphaned Android emulators,
+          stopped Docker VMs, and rebuildable <code>target/</code> / <code>.venv/</code> / <code>node_modules/</code> bloat —
+          with <strong>Tare Pocket</strong> on iPhone and <strong>Tare Droid</strong> on Android.
+        </p>
+
+        <div class="hero-ctas">
+          <a href="https://github.com/Satyamjha108/tare-mac/releases/latest" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            Download v1.1.0 ↗
+          </a>
+          <button type="button" id="copy-brew" class="brew-pill mono" title="Click to copy Homebrew command">
+            <span class="prompt">$</span>
+            <span>brew install --cask satyamjha108/tap/tare</span>
+            <span class="copy-tag">COPY</span>
+          </button>
+        </div>
+
+        <div class="hero-frame glass">
+          <div class="frame-bar mono">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span>Tare Suite — macOS · iPhone · Android</span>
+            <span class="frame-badge">LIVE v1.1.0</span>
+          </div>
+          <img
+            src="./assets/hero-tare-suite.jpg"
+            alt="Tare Suite running across MacBook Pro, iPhone (Tare Pocket), and Android flagship (Tare Droid)"
+            class="hero-img"
+            width="1408"
+            height="768"
+            fetchpriority="high"
+          />
+        </div>
+      </section>
+
+      <!-- METRICS STRIP -->
+      <section class="metrics reveal" aria-label="Real-world benchmarks">
+        <div class="metric-card glass">
+          <strong class="mono accent-em">~70 GiB</strong>
+          <span>Reclaimed in real M-series teardown</span>
+        </div>
+        <div class="metric-card glass">
+          <strong class="mono accent-cy">0.35s</strong>
+          <span>Full concurrent APFS disk scan</span>
+        </div>
+        <div class="metric-card glass">
+          <strong class="mono accent-vi">0 B</strong>
+          <span>Telemetry, ads, or outbound network</span>
+        </div>
+        <div class="metric-card glass">
+          <strong class="mono accent-li">4.2 MB</strong>
+          <span>Native SwiftUI app + linked CLI</span>
+        </div>
+      </section>
+
+      <!-- 3-PLATFORM SUITE -->
+      <section id="suite" class="section reveal" aria-labelledby="suite-heading">
+        <div class="section-head">
+          <span class="eyebrow mono">ONE PHILOSOPHY · THREE NATIVE APPS</span>
+          <h2 id="suite-heading">Built for the Apple &amp; Android ecosystems.</h2>
+          <p class="section-sub">
+            Distinct sibling names, custom icons, and honest OS-native capabilities — never fake "RAM booster" gimmicks.
+          </p>
+        </div>
+
+        <div class="suite-grid">
+          <!-- macOS Tare -->
+          <article class="suite-card glass card-mac">
+            <div class="suite-top">
+              <img src="./assets/icon-tare-mac.png" alt="Tare for macOS icon" width="56" height="56" class="app-icon" />
+              <div>
+                <span class="plat mono accent-em">MACOS 14+ · SWIFTUI + CLI</span>
+                <h3>Tare</h3>
+              </div>
+            </div>
+            <p>
+              Deep developer &amp; local-AI storage cleaner with concurrent scanning, Space Lens sunburst,
+              Keep List parent protection, Menu Bar widget, and companion <code>tare</code> CLI.
+            </p>
+            <ul class="feat-list">
+              <li>Ollama manifest-graph duplicate &amp; orphan blob auditor</li>
+              <li>LM Studio <code>.internal</code> / <code>extensions</code> split</li>
+              <li>Orphaned VM &amp; emulator detection (preserves active saves)</li>
+              <li>Marker-verified <code>target/</code>, <code>.venv/</code>, <code>node_modules/</code></li>
+            </ul>
+            <a href="https://github.com/Satyamjha108/tare-mac/releases/latest" target="_blank" rel="noopener noreferrer" class="suite-btn btn-mac">
+              Get Tare-1.1.0.dmg ↗
+            </a>
+          </article>
+
+          <!-- iOS Tare Pocket -->
+          <article class="suite-card glass card-ios">
+            <div class="suite-top">
+              <img src="./assets/icon-tare-pocket.png" alt="Tare Pocket for iPhone icon" width="56" height="56" class="app-icon" />
+              <div>
+                <span class="plat mono accent-sky">IPHONE · IOS 17+ · SWIFTUI</span>
+                <h3>Tare Pocket</h3>
+              </div>
+            </div>
+            <p>
+              Honest, sandbox-respecting iPhone cleaner powered strictly by Apple’s official <code>PhotoKit</code> APIs.
+              Reclaims the heavy media you actually own — zero cloud uploads.
+            </p>
+            <ul class="feat-list">
+              <li>Real APFS free vs. used radial storage ring</li>
+              <li>Large videos, screenshots &amp; screen recordings scanner</li>
+              <li>Burst captures &amp; exact size/dimension duplicate candidates</li>
+              <li>Moves safely to <strong>Recently Deleted</strong> (30-day undo)</li>
+            </ul>
+            <a href="https://github.com/Satyamjha108/tare-mac/releases/latest" target="_blank" rel="noopener noreferrer" class="suite-btn btn-ios">
+              Get iOS .ipa (unsigned) ↗
+            </a>
+          </article>
+
+          <!-- Android Tare Droid -->
+          <article class="suite-card glass card-droid">
+            <div class="suite-top">
+              <img src="./assets/icon-tare-droid.png" alt="Tare Droid for Android icon" width="56" height="56" class="app-icon" />
+              <div>
+                <span class="plat mono accent-li">ANDROID 8+ · KOTLIN + MATERIAL 3</span>
+                <h3>Tare Droid</h3>
+              </div>
+            </div>
+            <p>
+              Lightweight Material 3 cleaner with <strong>zero <code>INTERNET</code> permission</strong>.
+              Finds real reclaimable storage without intrusive ads or Accessibility hacks.
+            </p>
+            <ul class="feat-list">
+              <li>Real <code>StatFs</code> storage gauge + category filter chips</li>
+              <li>Leftover <code>.apk</code> installers, large videos &amp; downloads</li>
+              <li>Exact <strong>SHA-256 duplicate photo</strong> verification</li>
+              <li>Android 11+ reversible Trash + one-tap System App Caches</li>
+            </ul>
+            <a href="https://github.com/Satyamjha108/tare-mac/releases/latest" target="_blank" rel="noopener noreferrer" class="suite-btn btn-droid">
+              Get TareDroid-1.1.0.apk ↗
+            </a>
+          </article>
+        </div>
+
+        <div class="mobile-showcase glass">
+          <img
+            src="./assets/mockup-mobile-duo.jpg"
+            alt="Tare Pocket on iPhone and Tare Droid on Android flagship"
+            loading="lazy"
+            width="1408"
+            height="768"
+          />
+          <div class="mobile-caption">
+            <span class="eyebrow mono">MOBILE SANDBOX TRANSPARENCY</span>
+            <p>
+              Neither iOS nor Android permits third-party apps to wipe another app’s private cache.
+              <strong>Tare Pocket</strong> and <strong>Tare Droid</strong> stay honest — targeting the gigabytes you actually control using official OS APIs.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- INTERACTIVE SPACE LENS + DASHBOARD MOCKUP -->
+      <section id="lens" class="section reveal" aria-labelledby="lens-heading">
+        <div class="section-head">
+          <span class="eyebrow mono">DAISYDISK CLARITY · OMNIDISKSWEEPER PRECISION</span>
+          <h2 id="lens-heading">Interactive Space Lens</h2>
+          <p class="section-sub">
+            Hover the live radial breakdown below from the real ~70 GiB macOS teardown — using <strong>real APFS allocated bytes</strong>, never sparse-file illusions.
+          </p>
+        </div>
+
+        <div class="lens-grid">
+          <div class="lens-interactive glass">
+            <div class="lens-canvas-wrap">
+              <canvas id="sunburst" width="380" height="380" aria-label="Interactive sunburst storage breakdown"></canvas>
+              <div class="lens-center" id="lens-center">
+                <strong id="lens-val">~70 GiB</strong>
+                <span id="lens-lbl">Reclaimed</span>
+              </div>
+            </div>
+            <div class="lens-legend" id="lens-legend"></div>
+          </div>
+
+          <div class="lens-mockup glass">
+            <img
+              src="./assets/mockup-macos-dashboard.jpg"
+              alt="Tare macOS dashboard showing radial APFS disk ring and DaisyDisk-style sunburst map"
+              loading="lazy"
+              width="1408"
+              height="768"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- CLI + OLLAMA AUDITOR -->
+      <section id="cli" class="section reveal" aria-labelledby="cli-heading">
+        <div class="section-head">
+          <span class="eyebrow mono">SIGNATURE FEATURE · SHARED TARECORE ENGINE</span>
+          <h2 id="cli-heading">Terminal-first power &amp; Ollama Blob Graph Auditor.</h2>
+          <p class="section-sub">
+            Click a command below to preview real output. <code>tare</code> ships linked inside the macOS Cask or standalone via Homebrew.
+          </p>
+        </div>
+
+        <div class="term-window glass">
+          <div class="term-header mono">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <div class="term-tabs" role="tablist" aria-label="CLI demo commands">
+              <button type="button" class="term-tab is-active" data-cmd="audit">tare audit-ollama</button>
+              <button type="button" class="term-tab" data-cmd="scan">tare scan</button>
+              <button type="button" class="term-tab" data-cmd="dry">tare clean --safe --dry-run</button>
+            </div>
+            <button type="button" class="term-copy" id="copy-term">COPY</button>
+          </div>
+          <pre id="term-output" class="term-body mono" aria-live="polite"></pre>
+        </div>
+      </section>
+
+      <!-- SECURITY BENTO -->
+      <section id="security" class="section reveal" aria-labelledby="sec-heading">
+        <div class="section-head">
+          <span class="eyebrow mono">ZERO-TRUST DESIGN FOR HIGH BLAST-RADIUS TOOLS</span>
+          <h2 id="sec-heading">Hardened so it can’t nuke what matters.</h2>
+        </div>
+
+        <div class="bento-grid">
+          <div class="bento-card glass">
+            <span class="b-tag mono accent-em">REVERSIBLE</span>
+            <h3>Trash-First by Default</h3>
+            <p>Every cleanup routes through <code>FileManager.trashItem</code>, iOS <strong>Recently Deleted</strong>, or Android 11+ <code>createTrashRequest</code>. Permanent delete is opt-in only.</p>
+          </div>
+          <div class="bento-card glass">
+            <span class="b-tag mono accent-cy">IMMUTABLE</span>
+            <h3>Hardcoded Blocklist</h3>
+            <p><code>SafetyGuard</code> permanently blocks system roots, <code>~/Documents</code>, <code>Keychains</code>, <code>.ssh</code>, <code>.aws</code>, <code>.gnupg</code>, <code>.env*</code>, traversal (<code>..</code>), and symlink escapes.</p>
+          </div>
+          <div class="bento-card glass">
+            <span class="b-tag mono accent-vi">PROVEN</span>
+            <h3>Zero-Overlap Ollama Proof</h3>
+            <p>Re-parses every manifest on disk right before deletion and removes strictly unique blobs — active models can never lose a shared weight layer.</p>
+          </div>
+          <div class="bento-card glass">
+            <span class="b-tag mono accent-li">PINNED</span>
+            <h3>Keep List Parent Lock</h3>
+            <p>Pin an active VM or wallpaper folder and Tare refuses to delete the item, anything inside it, <strong>and</strong> its parent directory.</p>
+          </div>
+          <div class="bento-card glass">
+            <span class="b-tag mono accent-sky">OFFLINE</span>
+            <h3>CI-Audited Zero Network</h3>
+            <p>GitHub Actions greps every source file on every push for <code>URLSession</code>, telemetry SDKs, <code>sudo</code>, and Android <code>INTERNET</code> permission.</p>
+          </div>
+          <div class="bento-card glass">
+            <span class="b-tag mono accent-am">MARKER-CHECKED</span>
+            <h3>No Naive Name Deletes</h3>
+            <p><code>target/</code> requires <code>Cargo.toml</code>/<code>pom.xml</code>; <code>.venv/</code> requires <code>pyvenv.cfg</code>; <code>node_modules/</code> requires <code>package.json</code>.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- COMPARISON TABLE -->
+      <section id="compare" class="section reveal" aria-labelledby="cmp-heading">
+        <div class="section-head">
+          <span class="eyebrow mono">BENCHMARKED AGAINST 9 MAC CLEANERS</span>
+          <h2 id="cmp-heading">How Tare stacks up.</h2>
+        </div>
+
+        <div class="table-wrap glass">
+          <table>
+            <thead>
+              <tr>
+                <th>Capability</th>
+                <th class="col-tare">Tare Suite</th>
+                <th>PureMac</th>
+                <th>Mole</th>
+                <th>DaisyDisk</th>
+                <th>CleanMyMac</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Price / License</td>
+                <td class="col-tare">Free · MIT</td>
+                <td>Free · MIT</td>
+                <td>Free · MIT</td>
+                <td>Paid</td>
+                <td>\$40+/yr Sub</td>
+              </tr>
+              <tr>
+                <td>Ollama hidden GGUF duplicate proof</td>
+                <td class="col-tare yes">✓ Built-in</td>
+                <td class="no">—</td>
+                <td class="no">—</td>
+                <td class="no">—</td>
+                <td class="no">—</td>
+              </tr>
+              <tr>
+                <td>Active vs. orphaned emulator split</td>
+                <td class="col-tare yes">✓ Built-in</td>
+                <td class="no">—</td>
+                <td class="no">—</td>
+                <td class="no">—</td>
+                <td class="no">—</td>
+              </tr>
+              <tr>
+                <td>Native GUI + companion CLI</td>
+                <td class="col-tare yes">✓ Both</td>
+                <td>GUI only</td>
+                <td>CLI only</td>
+                <td>GUI only</td>
+                <td>GUI only</td>
+              </tr>
+              <tr>
+                <td>Interactive radial Space Lens</td>
+                <td class="col-tare yes">✓ Native Canvas</td>
+                <td class="no">—</td>
+                <td>TUI</td>
+                <td class="yes">✓ Best-in-class</td>
+                <td>Paid module</td>
+              </tr>
+              <tr>
+                <td>iOS &amp; Android sibling apps</td>
+                <td class="col-tare yes">✓ Pocket + Droid</td>
+                <td class="no">—</td>
+                <td class="no">—</td>
+                <td class="no">—</td>
+                <td>Separate app</td>
+              </tr>
+              <tr>
+                <td>Zero network / zero telemetry</td>
+                <td class="col-tare yes">✓ CI-enforced</td>
+                <td class="yes">✓</td>
+                <td class="yes">✓</td>
+                <td>Local</td>
+                <td class="no">Closed</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- DOWNLOAD MATRIX -->
+      <section id="download" class="section reveal" aria-labelledby="dl-heading">
+        <div class="glass dl-card">
+          <div class="dl-head">
+            <span class="eyebrow mono">VERIFIED SHA256SUMS · RELEASE v1.1.0</span>
+            <h2 id="dl-heading">Get Tare on every screen.</h2>
+            <p class="section-sub">Signed ad-hoc / unsigned open-source builds published directly from GitHub Actions.</p>
+          </div>
+
+          <div class="dl-grid">
+            <a href="https://github.com/Satyamjha108/tare-mac/releases/latest" target="_blank" rel="noopener noreferrer" class="dl-item">
+              <img src="./assets/icon-tare-mac.png" alt="" width="36" height="36" />
+              <div>
+                <strong>Tare for macOS</strong>
+                <span class="mono">Tare-1.1.0.dmg · Apple Silicon</span>
+              </div>
+              <span class="dl-arrow">↗</span>
+            </a>
+
+            <a href="https://github.com/Satyamjha108/tare-mac/releases/latest" target="_blank" rel="noopener noreferrer" class="dl-item">
+              <img src="./assets/icon-tare-pocket.png" alt="" width="36" height="36" />
+              <div>
+                <strong>Tare Pocket (iPhone)</strong>
+                <span class="mono">TarePocket-1.1.0-ios-unsigned.ipa</span>
+              </div>
+              <span class="dl-arrow">↗</span>
+            </a>
+
+            <a href="https://github.com/Satyamjha108/tare-mac/releases/latest" target="_blank" rel="noopener noreferrer" class="dl-item">
+              <img src="./assets/icon-tare-droid.png" alt="" width="36" height="36" />
+              <div>
+                <strong>Tare Droid (Android)</strong>
+                <span class="mono">TareDroid-1.1.0.apk · Android 8+</span>
+              </div>
+              <span class="dl-arrow">↗</span>
+            </a>
+          </div>
+
+          <p class="dl-note mono">
+            macOS Gatekeeper: <code>xattr -cr "/Applications/Tare.app"</code> · iPhone sideload: AltStore / Sideloadly / TrollStore
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer container">
+      <div class="footer-inner">
+        <span>Built by <a href="https://satyamkumar.me" target="_blank" rel="noopener noreferrer">Satyam Kumar</a> · MIT License</span>
+        <div class="footer-links mono">
+          <a href="https://github.com/Satyamjha108/tare-mac" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/Satyamjha108/tare-mac/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">Security</a>
+          <a href="https://github.com/Satyamjha108/tare-mac/blob/main/docs/BENCHMARK.md" target="_blank" rel="noopener noreferrer">Benchmark</a>
+          <a href="https://github.com/Satyamjha108/homebrew-tap" target="_blank" rel="noopener noreferrer">Homebrew Tap</a>
+        </div>
+      </div>
+    </footer>
+
+    <div id="toast" class="toast mono" role="status" aria-live="polite"></div>
+    <script src="./app.js"></script>
+  </body>
+</html>
