@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://satyamkumar.me/tare-mac/sitemap.xml
