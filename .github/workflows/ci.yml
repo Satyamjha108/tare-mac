@@ -14,8 +14,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build-and-test:
-    name: Build, Test & Security Audit (macOS)
+  macos-tare:
+    name: Tare (macOS) Build, Test & Security Audit
     runs-on: macos-latest
     steps:
       - name: Checkout repository
@@ -24,14 +24,14 @@ jobs:
       - name: Show Swift version
         run: swift --version
 
-      - name: Static security & zero-telemetry audit
+      - name: Static security & zero-telemetry audit (all platforms)
         run: |
-          echo "Checking Sources/ for forbidden network, telemetry, or privilege-escalation patterns..."
-          if grep -rnE "URLSession|NSURLConnection|Analytics|Sentry|Amplitude|sudo |AuthorizationExecuteWithPrivileges" Sources/; then
-            echo "::error::Forbidden network, telemetry, or privilege-escalation symbol detected in Sources/!"
+          echo "Checking Sources/ and ios-app/Sources/ and android-app/app/src/ for forbidden network/telemetry/sudo patterns..."
+          if grep -rnE "URLSession|NSURLConnection|Analytics|Sentry|Amplitude|sudo |AuthorizationExecuteWithPrivileges|android\.permission\.INTERNET|OkHttpClient|Retrofit" Sources/ ios-app/Sources/ android-app/app/src/; then
+            echo "::error::Forbidden network, telemetry, or privilege-escalation symbol detected!"
             exit 1
           fi
-          echo "Security audit passed: zero network/telemetry/sudo symbols found."
+          echo "Security audit passed: zero network/telemetry/sudo symbols across macOS, iOS & Android."
 
       - name: Build (debug)
         run: swift build
@@ -45,3 +45,69 @@ jobs:
           ./scripts/build-app.sh
           codesign --verify --deep --strict dist/Tare.app
           ./dist/tare version
+
+  ios-tare-pocket:
+    name: Tare Pocket (iOS) Simulator Build
+    runs-on: macos-latest
+    defaults:
+      run:
+        working-directory: ios-app
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Build Tare Pocket for iOS Simulator (unsigned)
+        run: |
+          xcodebuild \
+            -project TarePocket.xcodeproj \
+            -scheme TarePocket \
+            -configuration Debug \
+            -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+  android-tare-droid:
+    name: Tare Droid (Android) APK Build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: android-app
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Ensure Android SDK 34 & licenses
+        run: |
+          SDKMANAGER="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKMANAGER" ]; then
+            SDKMANAGER="$(find /usr/local/lib/android/sdk/cmdline-tools -name sdkmanager -type f 2>/dev/null | head -n 1)"
+          fi
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          "$SDKMANAGER" "platform-tools" "platforms;android-34" "build-tools;34.0.0"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Build debug APK
+        run: gradle assembleDebug --no-daemon
+
+      - name: Upload debug APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: tare-droid-debug-apk
+          path: android-app/app/build/outputs/apk/debug/app-debug.apk

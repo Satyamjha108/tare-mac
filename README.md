@@ -8,6 +8,20 @@ Most Mac cleaners charge a subscription and stop at browser caches. **Tare** cat
 
 ---
 
+## The Tare Suite (macOS · iPhone · Android)
+
+Each platform has its **own sibling name, custom icon, accent palette, and honest OS-native capabilities** — zero telemetry, zero ads, zero network access across all three.
+
+| Platform | App Name | Folder | Icon Palette | What It Cleans |
+| --- | --- | --- | --- | --- |
+| **macOS** | **Tare** | `/` | Obsidian · Emerald → Cyan | Dev caches, Ollama duplicate/orphan blobs, LM Studio bloat, orphaned VMs/emulators, marker-verified project artifacts, Space Lens sunburst, `tare` CLI |
+| **iPhone (iOS)** | **Tare Pocket** | `ios-app/` | Obsidian · Sky Cyan → Indigo | PhotoKit scanner: large videos, screenshots, bursts, screen recordings & duplicate candidates → **Recently Deleted** (30-day undo) |
+| **Android** | **Tare Droid** | `android-app/` | Obsidian · Lime → Emerald-Teal | `StatFs` gauge, large videos, screenshots, downloads, leftover `.apk` installers & **exact SHA-256 duplicate photos**, Android 11+ reversible Trash, one-tap System App Storage settings |
+
+> **Note on mobile sandboxes:** iOS and Android forbid third-party apps from wiping other apps' private caches or OS files. Tare Pocket and Tare Droid use only official, least-privilege APIs (`PhotoKit`, `MediaStore`, `StatFs`, `createTrashRequest`) with **zero `INTERNET` permission** on Android.
+
+---
+
 ## Why Tare Exists (Real-World Validation)
 
 Built directly from a real macOS storage teardown that reclaimed **~70 GiB** on an Apple Silicon Mac (reducing files from **1.6M → 788k**):

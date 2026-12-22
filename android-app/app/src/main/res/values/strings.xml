@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Tare Droid</string>
+    <string name="tagline">100% offline · Zero ads · Reversible Trash on Android 11+</string>
+    <string name="scan_now">Smart Scan</string>
+    <string name="app_storage_settings">App Caches</string>
+    <string name="move_to_trash">Move to Trash</string>
+    <string name="empty_hint">Tare Droid scans large videos, screenshots, downloads, APK installers, and exact duplicate files strictly on-device. Use App Caches to open Android system storage controls.</string>
+</resources>

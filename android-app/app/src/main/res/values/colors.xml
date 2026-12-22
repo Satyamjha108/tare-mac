@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_obsidian">#0B1312</color>
+    <color name="surface_card">#13201E</color>
+    <color name="surface_elevated">#1B2D2A</color>
+    <color name="stroke_subtle">#23FFFFFF</color>
+    <color name="accent_lime">#84F26B</color>
+    <color name="accent_teal">#14C7A6</color>
+    <color name="accent_amber">#FABA3E</color>
+    <color name="accent_coral">#F76B6B</color>
+    <color name="text_primary">#F2FAF6</color>
+    <color name="text_muted">#8DA8A1</color>
+</resources>
