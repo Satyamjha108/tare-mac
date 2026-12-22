@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    name: Build, Test & Security Audit (macOS)
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Show Swift version
+        run: swift --version
+
+      - name: Static security & zero-telemetry audit
+        run: |
+          echo "Checking Sources/ for forbidden network, telemetry, or privilege-escalation patterns..."
+          if grep -rnE "URLSession|NSURLConnection|Analytics|Sentry|Amplitude|sudo |AuthorizationExecuteWithPrivileges" Sources/; then
+            echo "::error::Forbidden network, telemetry, or privilege-escalation symbol detected in Sources/!"
+            exit 1
+          fi
+          echo "Security audit passed: zero network/telemetry/sudo symbols found."
+
+      - name: Build (debug)
+        run: swift build
+
+      - name: Run TareCoreTests
+        run: swift test
+
+      - name: Build Tare.app bundle & verify ad-hoc signature
+        run: |
+          chmod +x scripts/build-app.sh
+          ./scripts/build-app.sh
+          codesign --verify --deep --strict dist/Tare.app
+          ./dist/tare version

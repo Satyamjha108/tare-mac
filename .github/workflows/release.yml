@@ -1,0 +1,35 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release-macos:
+    name: Build & Publish macOS Release
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run test suite before packaging
+        run: swift test
+
+      - name: Build Tare.app, DMG, CLI tarball & SHA256 checksums
+        run: |
+          chmod +x scripts/build-app.sh scripts/build-dmg.sh
+          TAG_VERSION="${GITHUB_REF_NAME#v}"
+          VERSION="$TAG_VERSION" ./scripts/build-dmg.sh
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            dist/Tare-*.dmg
+            dist/tare-cli-*-macos.tar.gz
+            dist/SHA256SUMS.txt
