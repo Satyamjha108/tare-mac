@@ -63,7 +63,28 @@ Tare synthesizes the strongest ideas from the top 9 macOS cleaners we evaluated 
 
 ---
 
-## Build & Run
+## Install
+
+### Homebrew (Recommended)
+
+Install the native SwiftUI app (also links the `tare` CLI automatically):
+
+```bash
+brew install --cask satyamjha108/tap/tare
+```
+
+Or install the standalone CLI only:
+
+```bash
+brew install satyamjha108/tap/tare-cli
+```
+
+> **Note:** Tare is ad-hoc signed. If macOS Gatekeeper blocks the first launch, run:
+> ```bash
+> xattr -cr "/Applications/Tare.app"
+> ```
+
+### Build from Source
 
 Requires **macOS 14+** and **Swift 5.9+** (Xcode or Command Line Tools — full Xcode is **not** required!).
 
