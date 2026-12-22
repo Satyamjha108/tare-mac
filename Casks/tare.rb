@@ -1,6 +1,6 @@
 cask "tare" do
-  version "1.0.0"
-  sha256 "0036a580bc7bf1dd20468a2173a695eca669b52bbc56f8397cdb7c07806d06fd"
+  version "1.1.0"
+  sha256 "f64f1bd507cea8fa9591c853d82d0596045f084187fc474d9665b4d7fa5c1b95"
 
   url "https://github.com/Satyamjha108/tare-mac/releases/download/v#{version}/Tare-#{version}.dmg"
   name "Tare"
