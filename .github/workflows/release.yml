@@ -9,8 +9,8 @@ permissions:
   contents: write
 
 jobs:
-  release-macos:
-    name: Build & Publish macOS Release
+  build-macos:
+    name: Build macOS DMG & CLI
     runs-on: macos-latest
     steps:
       - name: Checkout repository
@@ -19,17 +19,128 @@ jobs:
       - name: Run test suite before packaging
         run: swift test
 
-      - name: Build Tare.app, DMG, CLI tarball & SHA256 checksums
+      - name: Build Tare.app, DMG, CLI tarball
         run: |
           chmod +x scripts/build-app.sh scripts/build-dmg.sh
           TAG_VERSION="${GITHUB_REF_NAME#v}"
           VERSION="$TAG_VERSION" ./scripts/build-dmg.sh
+
+      - name: Upload macOS release assets
+        uses: actions/upload-artifact@v7
+        with:
+          name: release-macos
+          path: |
+            dist/Tare-*.dmg
+            dist/tare-cli-*-macos.tar.gz
+
+  build-ios:
+    name: Build iOS Tare Pocket (.ipa unsigned)
+    runs-on: macos-latest
+    defaults:
+      run:
+        working-directory: ios-app
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Build unsigned iOS device .ipa (AltStore / Sideloadly / TrollStore)
+        run: |
+          TAG_VERSION="${GITHUB_REF_NAME#v}"
+          xcodebuild \
+            -project TarePocket.xcodeproj \
+            -scheme TarePocket \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/TarePocket.app Payload/
+          zip -qry "TarePocket-${TAG_VERSION}-ios-unsigned.ipa" Payload
+          ls -lh "TarePocket-${TAG_VERSION}-ios-unsigned.ipa"
+
+      - name: Upload iOS release asset
+        uses: actions/upload-artifact@v7
+        with:
+          name: release-ios
+          path: ios-app/TarePocket-*-ios-unsigned.ipa
+
+  build-android:
+    name: Build Android Tare Droid (.apk)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: android-app
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Ensure Android SDK 34 & licenses
+        run: |
+          SDKMANAGER="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKMANAGER" ]; then
+            SDKMANAGER="$(find /usr/local/lib/android/sdk/cmdline-tools -name sdkmanager -type f 2>/dev/null | head -n 1)"
+          fi
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          "$SDKMANAGER" "platform-tools" "platforms;android-34" "build-tools;34.0.0"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: '8.7'
+
+      - name: Build Tare Droid APK
+        run: |
+          TAG_VERSION="${GITHUB_REF_NAME#v}"
+          gradle assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk "TareDroid-${TAG_VERSION}.apk"
+          ls -lh "TareDroid-${TAG_VERSION}.apk"
+
+      - name: Upload Android release asset
+        uses: actions/upload-artifact@v7
+        with:
+          name: release-android
+          path: android-app/TareDroid-*.apk
+
+  publish-release:
+    name: Publish Multi-Platform GitHub Release
+    needs: [ build-macos, build-ios, build-android ]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download all platform artifacts
+        uses: actions/download-artifact@v8
+        with:
+          path: release-assets
+          merge-multiple: true
+
+      - name: Generate SHA256SUMS.txt
+        run: |
+          cd release-assets
+          sha256sum Tare-*.dmg tare-cli-*-macos.tar.gz TarePocket-*-ios-unsigned.ipa TareDroid-*.apk > SHA256SUMS.txt
+          ls -lh
+          cat SHA256SUMS.txt
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v3
         with:
           generate_release_notes: true
           files: |
-            dist/Tare-*.dmg
-            dist/tare-cli-*-macos.tar.gz
-            dist/SHA256SUMS.txt
+            release-assets/Tare-*.dmg
+            release-assets/tare-cli-*-macos.tar.gz
+            release-assets/TarePocket-*-ios-unsigned.ipa
+            release-assets/TareDroid-*.apk
+            release-assets/SHA256SUMS.txt
