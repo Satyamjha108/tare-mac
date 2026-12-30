@@ -770,6 +770,72 @@
           </div>
         </div>
       </section>
+
+      <!-- SCAN LEDGER + DRY-RUN STRIP -->
+      <section id="ledger" class="band" aria-labelledby="ledger-title">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="section-index" style="color:#d4962a">Scan Ledger</span>
+              <h2 id="ledger-title" class="section-title">Real read-only <em>dry run</em></h2>
+            </div>
+            <p class="section-lead">
+              Fresh read-only <code>tare scan</code> captured 2026-12-30 on an Apple Silicon Mac (460.38 GB APFS volume).
+              Nothing leaves the Trash without your click.
+            </p>
+          </div>
+          <div class="studio-term" style="border:1px solid var(--rule);background:var(--bg-plane);padding:18px 20px;font-family:var(--font-mono);font-size:0.84rem;line-height:1.65;overflow-x:auto">
+            <div style="color:#d4962a;font-size:0.74rem;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:10px">zsh · tare scan (0.91s)</div>
+            <pre style="margin:0;white-space:pre-wrap">Disk:         132.75 GB used / 327.63 GB free of 460.38 GB
+Reclaimable:  12.69 GB  (Safe: 1.77 GB · Review: 10.92 GB · Protected: 9.47 GB)
+
+[PROTECTED]  8.29 GB    Ollama Model: qwen3.5:9b-mlx (770 blobs, untouched)
+[REVIEW]     8.15 GB    MuMu Player VM Data (active app preserved)
+[SAFE]       1.74 GB    Gradle Build Cache (2h ago)
+[REVIEW]     345.3 MB   General CLI Cache (~/.cache)
+[REVIEW]     284.7 MB   LM Studio Extensions</pre>
+          </div>
+          <p class="fig-caption" style="font-family:var(--font-mono);font-size:0.75rem;color:var(--ink-muted);margin-top:10px">
+            Source: tare scan, run 2026-12-30 on an Apple Silicon Mac. Typical developer machines range 10 to 40 GiB; your results depend on what you have cached.
+          </p>
+          <div class="faq" style="--product-ink:#d4962a;margin-top:26px">
+            <details><summary>01 · Scan (read-only)</summary><p class="faq-a">Enumerates caches, AI model manifests, orphaned VMs, and marker-verified build trees without modifying a single byte.</p></details>
+            <details><summary>02 · Review (tiered)</summary><p class="faq-a">Separates Safe, Review, and Protected items. Active Ollama models and running emulators stay locked.</p></details>
+            <details><summary>03 · Trash (reversible)</summary><p class="faq-a">Uses native macOS Trash, iOS Recently Deleted, and Android 11+ createTrashRequest.</p></details>
+            <details><summary>04 · Empty (your click)</summary><p class="faq-a">Nothing is permanently deleted until you review and empty Trash yourself.</p></details>
+          </div>
+        </div>
+      </section>
+
+      <!-- VISIBLE FAQ (matches FAQPage JSON-LD verbatim) -->
+      <section id="faq" class="band" aria-labelledby="faq-title">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="section-index" style="color:#d4962a">Questions</span>
+              <h2 id="faq-title" class="section-title">Asked and <em>answered</em></h2>
+            </div>
+          </div>
+          <div class="faq" style="--product-ink:#d4962a">
+            <details>
+              <summary>Is Tare safe?</summary>
+              <p class="faq-a">Everything lands in the macOS Trash first. Nothing is permanently deleted until you review and empty it yourself.</p>
+            </details>
+            <details>
+              <summary>Does the AI auditor send data anywhere?</summary>
+              <p class="faq-a">The Ollama auditor runs a local model on your machine. Zero network calls, zero telemetry.</p>
+            </details>
+            <details>
+              <summary>How much space will I get back?</summary>
+              <p class="faq-a">About 70 GiB on our oldest test Mac; typically 10 to 40 GiB on developer machines. Depends entirely on your caches.</p>
+            </details>
+            <details>
+              <summary>Which platforms?</summary>
+              <p class="faq-a">Native macOS app + CLI, iOS, Android. MIT, free.</p>
+            </details>
+          </div>
+        </div>
+      </section>
     </main>
 
     <footer class="site-footer">

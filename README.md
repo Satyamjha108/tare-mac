@@ -103,6 +103,25 @@ Most storage cleaners charge **\$40+/yr** and stop at browser caches. **Tare** c
 
 ---
 
+## Scan Ledger (Fresh Read-Only Run)
+
+```text
+$ tare scan
+Tare Storage Scan (0.91s)
+Disk: 132.75 GB used / 327.63 GB free of 460.38 GB
+Reclaimable: 12.69 GB  (Safe: 1.77 GB · Review: 10.92 GB · Protected: 9.47 GB)
+
+[PROTECTED]  8.29 GB     Ollama Model: qwen3.5:9b-mlx (770 blobs, untouched)
+[REVIEW]     8.15 GB     MuMu Player VM Data (active app preserved)
+[SAFE]       1.74 GB     Gradle Build Cache (2h ago)
+[REVIEW]     345.3 MB    General CLI Cache (~/.cache)
+[REVIEW]     284.7 MB    LM Studio Extensions
+```
+
+<sub>Source: <code>tare scan</code>, run 2026-12-30 on an Apple Silicon Mac (460.38 GB APFS volume). Nothing leaves the Trash without your click.</sub>
+
+---
+
 ## Real-World Validation: ~70 GiB Reclaimed on Our Oldest Test Mac
 
 > About 70 GiB reclaimed on our oldest test Mac. Typical result on developer machines: 10 to 40 GiB. Your number depends entirely on what you have cached.
@@ -132,7 +151,7 @@ brew install satyamjha108/tap/tare-cli
 ```
 
 > If Homebrew prompts to trust the third-party tap first, run `brew trust satyamjha108/tap`.  
-> If Gatekeeper flags the ad-hoc signature on first launch, run `xattr -cr "/Applications/Tare.app"`.
+> Ad-hoc signed: Developer ID notarization is an external dependency ($99/yr Apple Developer Program), tracked for future signed builds. On first launch, run `xattr -cr "/Applications/Tare.app"`.
 
 ### Direct Downloads (`v1.1.0`)
 
