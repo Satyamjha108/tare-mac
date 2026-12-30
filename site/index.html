@@ -9,10 +9,10 @@
       content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self';"
     />
     <script src="./js/theme-init.js"></script>
-    <title>Tare Suite | Free Open-Source Mac Storage Cleaner, Ollama Auditor &amp; CLI (macOS, iOS, Android)</title>
+    <title>Tare Suite: Trash-First Storage Cleaner + Local AI Auditor (Mac, iOS, Android)</title>
     <meta
       name="description"
-      content="Free, open-source CleanMyMac alternative for Apple Silicon Macs, iPhone, and Android. 100% offline, zero telemetry, Trash-first storage cleaner that detects hidden Ollama duplicate GGUF models, LM Studio bloat, orphaned VMs, and dev caches. Reclaimed ~70 GiB."
+      content="Trash-first cleaner for macOS, iOS and Android with a local Ollama auditor and CLI. Nothing deleted without review. Free, MIT, zero telemetry."
     />
     <meta
       name="keywords"
@@ -27,17 +27,17 @@
     <meta property="og:title" content="Tare Suite | Free Open-Source Mac, iPhone &amp; Android Storage Cleaner" />
     <meta
       property="og:description"
-      content="Zero-dependency, 100% offline, Trash-first storage cleaner. Finds hidden Ollama duplicates, LM Studio bloat, orphaned VMs, and dev artifacts. Reclaimed ~70 GiB."
+      content="Trash-first cleaner for macOS, iOS and Android with a local Ollama auditor and CLI. Nothing deleted without review. Free, MIT, zero telemetry."
     />
     <meta property="og:url" content="https://satyamkumar.me/tare-mac/" />
     <meta property="og:image" content="https://satyamkumar.me/tare-mac/assets/hero-tare-suite.jpg" />
     <meta property="og:image:alt" content="Tare Suite running across MacBook Pro, iPhone (Tare Pocket), and Android (Tare Droid)" />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Tare Suite | Free Open-Source Mac, iPhone &amp; Android Storage Cleaner" />
+    <meta name="twitter:title" content="Tare Suite: Trash-First Storage Cleaner + Local AI Auditor (Mac, iOS, Android)" />
     <meta
       name="twitter:description"
-      content="Reclaimed ~70 GiB on Apple Silicon. Offline SwiftUI cleaner + CLI, Ollama duplicate blob auditor, Space Lens sunburst, Tare Pocket (iOS), and Tare Droid (Android)."
+      content="Trash-first cleaner for macOS, iOS and Android with a local Ollama auditor and CLI. Nothing deleted without review. Free, MIT, zero telemetry."
     />
     <meta name="twitter:image" content="https://satyamkumar.me/tare-mac/assets/hero-tare-suite.jpg" />
 
@@ -77,6 +77,46 @@
           "Trash-first reversible deletion with immutable SafetyGuard blocklist",
           "Companion CLI installable via Homebrew",
           "Zero telemetry, zero ads, and zero network access"
+        ]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is Tare safe?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Everything lands in the macOS Trash first. Nothing is permanently deleted until you review and empty it yourself."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the AI auditor send data anywhere?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The Ollama auditor runs a local model on your machine. Zero network calls, zero telemetry."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much space will I get back?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "About 70 GiB on our oldest test Mac; typically 10 to 40 GiB on developer machines. Depends entirely on your caches."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which platforms?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Native macOS app + CLI, iOS, Android. MIT, free."
+            }
+          }
         ]
       }
     </script>
@@ -152,6 +192,8 @@
               Ollama GGUF duplicates, LM Studio internals, orphaned Android emulators, stopped Colima
               VMs, and marker-verified <code>target/</code>, <code>.venv/</code>, and
               <code>node_modules/</code> trees across macOS, iPhone, and Android.
+              (About 70 GiB reclaimed on our oldest test Mac; typical result on developer machines: 10 to 40 GiB.
+              0.35s to enumerate a typical home folder on warm cache; external volumes scan slower.)
             </p>
 
             <div class="hero-cta-row hero-stagger">

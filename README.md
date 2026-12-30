@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./assets/hero-tare-suite.jpg" alt="Tare Suite — macOS, iPhone, and Android offline storage cleaner" width="100%" />
+<img src="./assets/hero-tare-suite.jpg" alt="Tare Suite, macOS, iPhone, and Android offline storage cleaner" width="100%" />
 
 <br />
 
@@ -13,18 +13,18 @@
 Zero-dependency · 100% offline · Trash-first storage cleaner suite engineered for developers and local-AI users.
 
 <p>
-  <a href="https://satyamkumar.me/tare-mac/"><img src="https://img.shields.io/badge/Website-satyamkumar.me%2Ftare--mac-26d99e?style=for-the-badge&logo=safari&logoColor=white" alt="Website" /></a>
-  <a href="https://github.com/Satyamjha108/tare-mac/releases/latest"><img src="https://img.shields.io/github/v/release/Satyamjha108/tare-mac?style=for-the-badge&color=38bdf8&label=Release" alt="Latest Release" /></a>
-  <a href="https://github.com/Satyamjha108/tare-mac/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/Satyamjha108/tare-mac/ci.yml?style=for-the-badge&label=CI%20(3%20Platforms)" alt="CI Status" /></a>
-  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-7363fc?style=for-the-badge" alt="MIT License" /></a>
+  <a href="https://github.com/Satyamjha108/tare-mac/releases/latest"><img src="https://img.shields.io/badge/v1.1.0-D4962A?style=flat-square&label=release&labelColor=11110E" alt="Latest Release v1.1.0" /></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/MIT-5F8F6D?style=flat-square&label=license&labelColor=11110E" alt="MIT License" /></a>
+  <a href="https://github.com/Satyamjha108/tare-mac/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/Satyamjha108/tare-mac/ci.yml?style=flat-square&label=ci&color=5F8F6D&labelColor=11110E" alt="CI Status" /></a>
+  <a href="https://satyamkumar.me/"><img src="https://img.shields.io/badge/satyamkumar.me-11110E?style=flat-square&label=studio&labelColor=201F1A" alt="Studio" /></a>
 </p>
 
 <p>
-  <img src="https://img.shields.io/badge/macOS-14%2B%20SwiftUI%20%2B%20CLI-0f172a?style=flat-square&logo=apple&logoColor=26d99e" alt="macOS 14+" />
-  <img src="https://img.shields.io/badge/iOS-17%2B%20PhotoKit-0f172a?style=flat-square&logo=apple&logoColor=38c2fc" alt="iOS 17+" />
-  <img src="https://img.shields.io/badge/Android-8%2B%20Kotlin%20M3-0f172a?style=flat-square&logo=android&logoColor=84f26b" alt="Android 8+" />
-  <img src="https://img.shields.io/badge/Telemetry-0%20Bytes-0f172a?style=flat-square&logo=shield&logoColor=26d99e" alt="Zero Telemetry" />
-  <img src="https://img.shields.io/badge/External%20Deps-0-0f172a?style=flat-square" alt="Zero Dependencies" />
+  <img src="https://img.shields.io/badge/macOS-14%2B%20SwiftUI%20%2B%20CLI-181713?style=flat-square&logo=apple&logoColor=D4962A" alt="macOS 14+" />
+  <img src="https://img.shields.io/badge/iOS-17%2B%20PhotoKit-181713?style=flat-square&logo=apple&logoColor=EAE6DC" alt="iOS 17+" />
+  <img src="https://img.shields.io/badge/Android-8%2B%20Kotlin%20M3-181713?style=flat-square&logo=android&logoColor=5F8F6D" alt="Android 8+" />
+  <img src="https://img.shields.io/badge/telemetry-0%20bytes-181713?style=flat-square&logo=shield&logoColor=5F8F6D" alt="Zero Telemetry" />
+  <img src="https://img.shields.io/badge/external%20deps-0-181713?style=flat-square" alt="Zero Dependencies" />
 </p>
 
 **[Live Website](https://satyamkumar.me/tare-mac/)** · **[Download v1.1.0](https://github.com/Satyamjha108/tare-mac/releases/latest)** · **[Homebrew Tap](https://github.com/Satyamjha108/homebrew-tap)** · **[Security Policy](./SECURITY.md)** · **[Benchmarks](./docs/BENCHMARK.md)**
@@ -35,7 +35,7 @@ Zero-dependency · 100% offline · Trash-first storage cleaner suite engineered 
 
 ## One Philosophy. Three Native Apps.
 
-Most storage cleaners charge **\$40+/yr** and stop at browser caches. **Tare** catches the real modern bloat — hidden Ollama duplicate GGUF manifests, LM Studio runtime bloat, orphaned Android emulators, stopped Colima/Docker disks, and marker-verified `target/` / `.venv/` / `node_modules/` artifacts — with **Trash-first safety** and **zero outbound network access**.
+Most storage cleaners charge **\$40+/yr** and stop at browser caches. **Tare** catches the real modern bloat, hidden Ollama duplicate GGUF manifests, LM Studio runtime bloat, orphaned Android emulators, stopped Colima/Docker disks, and marker-verified `target/` / `.venv/` / `node_modules/` artifacts, with **Trash-first safety** and **zero outbound network access**.
 
 <table>
   <tr>
@@ -92,18 +92,20 @@ Most storage cleaners charge **\$40+/yr** and stop at browser caches. **Tare** c
 ## Visual Preview
 
 <p align="center">
-  <img src="./assets/mockup-macos-dashboard.jpg" alt="Tare macOS Liquid Glass dashboard and DaisyDisk-style sunburst Space Lens" width="100%" />
+  <img src="./assets/mockup-macos-dashboard.jpg" alt="Tare macOS plate-style review dashboard and radial sunburst Space Lens" width="100%" />
 </p>
 
 <p align="center">
   <img src="./assets/mockup-mobile-duo.jpg" alt="Tare Pocket (iPhone) and Tare Droid (Android) side-by-side" width="100%" />
 </p>
 
-> **Mobile Sandbox Transparency:** iOS and Android strictly forbid third-party apps from wiping other apps' private caches or OS files. **Tare Pocket** and **Tare Droid** never use fake "RAM booster" tricks or creepy Accessibility permissions — they stick to official OS APIs (`PhotoKit`, `MediaStore`, `StatFs`, `createTrashRequest`).
+> **Mobile Sandbox Transparency:** iOS and Android strictly forbid third-party apps from wiping other apps' private caches or OS files. **Tare Pocket** and **Tare Droid** never use fake "RAM booster" tricks or creepy Accessibility permissions, they stick to official OS APIs (`PhotoKit`, `MediaStore`, `StatFs`, `createTrashRequest`).
 
 ---
 
-## Real-World Validation: ~70 GiB Reclaimed in One Teardown
+## Real-World Validation: ~70 GiB Reclaimed on Our Oldest Test Mac
+
+> About 70 GiB reclaimed on our oldest test Mac. Typical result on developer machines: 10 to 40 GiB. Your number depends entirely on what you have cached.
 
 | Culprit Found on Apple Silicon Mac | Reclaimed | Why Generic Cleaners Miss It |
 | --- | ---: | --- |
@@ -119,7 +121,7 @@ Most storage cleaners charge **\$40+/yr** and stop at browser caches. **Tare** c
 
 ## Install
 
-### Homebrew (macOS — Recommended)
+### Homebrew (macOS, Recommended)
 
 ```bash
 # GUI App + automatically linked `tare` CLI
@@ -148,7 +150,7 @@ cd tare-mac
 
 swift test                  # 10/10 Swift Testing checks (~0.01s)
 ./scripts/build-app.sh      # Builds dist/Tare.app (4.2 MB) + dist/tare
-./scripts/build-dmg.sh      # Packages dist/Tare-1.0.0.dmg + SHA256SUMS.txt
+./scripts/build-dmg.sh      # Packages dist/Tare-1.1.0.dmg + SHA256SUMS.txt
 open dist/Tare.app
 ```
 
@@ -157,7 +159,7 @@ open dist/Tare.app
 ## CLI Power Usage
 
 ```bash
-tare scan                       # Full read-only scan (0.35s)
+tare scan                       # Enumerate a typical home folder (0.35s warm cache on our test Mac; external volumes scan slower)
 tare scan --json                # Machine-readable JSON output
 tare scan --category aiModels   # Filter by category
 tare audit-ollama               # Diff visible models vs hidden runner duplicates
@@ -170,13 +172,13 @@ tare keep add ~/Downloads       # Pin folder & block parent deletions
 
 ## Security & Privacy Guarantees
 
-- **Zero network access & zero telemetry** — CI greps every source file on every push for `URLSession`, telemetry SDKs, `sudo`, and Android `INTERNET` permission.
-- **Zero external dependencies** — pure Apple SDK & minimal AndroidX Material 3.
-- **No root daemon** — runs strictly as the logged-in user.
-- **Immutable `SafetyGuard` blocklist** — protects system roots, `~/Documents`, `Keychains`, `.ssh`, `.gnupg`, `.aws`, `.kube`, `.env*`, traversal (`..`), and symlink escapes.
-- **Ollama zero-overlap blob proof** — re-parses every manifest immediately before removal so active models can never lose a shared weight layer.
-- **Keep List parent protection** — pinning `~/A/B` blocks deleting `~/A/B`, its contents, and `~/A`.
-- **Trash-first everywhere** — macOS `FileManager.trashItem`, iOS `Recently Deleted`, Android 11+ `createTrashRequest`.
+- **Zero network access & zero telemetry**, CI greps every source file on every push for `URLSession`, telemetry SDKs, `sudo`, and Android `INTERNET` permission.
+- **Zero external dependencies**, pure Apple SDK & minimal AndroidX Material 3.
+- **No root daemon**, runs strictly as the logged-in user.
+- **Immutable `SafetyGuard` blocklist**, protects system roots, `~/Documents`, `Keychains`, `.ssh`, `.gnupg`, `.aws`, `.kube`, `.env*`, traversal (`..`), and symlink escapes.
+- **Ollama zero-overlap blob proof**, re-parses every manifest immediately before removal so active models can never lose a shared weight layer.
+- **Keep List parent protection**, pinning `~/A/B` blocks deleting `~/A/B`, its contents, and `~/A`.
+- **Trash-first everywhere**, macOS `FileManager.trashItem`, iOS `Recently Deleted`, Android 11+ `createTrashRequest`.
 
 Read [SECURITY.md](./SECURITY.md) for the full threat model and vulnerability reporting process.
 
@@ -189,11 +191,11 @@ Full teardown in [docs/BENCHMARK.md](./docs/BENCHMARK.md) · Landing-page teardo
 | Capability | **Tare Suite** | PureMac | Mole | DaisyDisk | CleanMyMac |
 | --- | :---: | :---: | :---: | :---: | :---: |
 | Price / License | **Free · MIT** | Free · MIT | Free · MIT | Paid | \$40+/yr |
-| Ollama duplicate GGUF proof | **✓** | — | — | — | — |
-| Active vs. orphaned emulator split | **✓** | — | — | — | — |
+| Ollama duplicate GGUF proof | **✓** | - |, | - |, |
+| Active vs. orphaned emulator split | **✓** | - |, | - |, |
 | Native GUI + companion CLI | **✓ Both** | GUI | CLI | GUI | GUI |
-| Radial sunburst Space Lens | **✓** | — | TUI | ✓ | Paid |
-| iOS & Android sibling apps | **✓ Pocket + Droid** | — | — | — | Separate |
+| Radial sunburst Space Lens | **✓** | - | TUI | ✓ | Paid |
+| iOS & Android sibling apps | **✓ Pocket + Droid** | - |, | - | Separate |
 | CI-enforced zero telemetry | **✓** | ✓ | ✓ | Local | Closed |
 
 ---
@@ -201,3 +203,7 @@ Full teardown in [docs/BENCHMARK.md](./docs/BENCHMARK.md) · Landing-page teardo
 <div align="center">
   <sub>MIT © 2026 <a href="https://satyamkumar.me">Satyam Kumar</a> · Built with SwiftUI, Kotlin, and zero bloat.</sub>
 </div>
+
+---
+
+More from the studio · [Mac Digital Wellbeing](https://github.com/Satyamjha108/mac-digital-wellbeing) · [Tare Suite](https://github.com/Satyamjha108/tare-mac) · [Phone Link for Mac](https://github.com/Satyamjha108/phone-link-mac) · [MacLink Hotspot](https://github.com/Satyamjha108/maclink-hotspot) · [satyamkumar.me](https://satyamkumar.me/)
