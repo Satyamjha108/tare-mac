@@ -15,11 +15,11 @@ struct TareApp: App {
         WindowGroup("Tare") {
             MainContentView()
                 .environmentObject(appState)
-                .preferredColorScheme(.dark)
                 .frame(minWidth: 1020, minHeight: 680)
+                .background(TareWindowConfigurator())
+                .tareClearWindowContainer()
         }
-        .windowStyle(.titleBar)
-        .windowToolbarStyle(.unified(showsTitle: false))
+        .windowStyle(.hiddenTitleBar)
 
         MenuBarExtra("Tare", systemImage: "scalemass.fill") {
             VStack(alignment: .leading, spacing: 6) {
@@ -55,10 +55,18 @@ struct MainContentView: View {
     var body: some View {
         NavigationSplitView {
             SidebarView()
-                .navigationSplitViewColumnWidth(min: 220, ideal: 240, max: 270)
+                .navigationSplitViewColumnWidth(min: 224, ideal: 242, max: 274)
         } detail: {
             ZStack {
-                TareTheme.background.ignoresSafeArea()
+                TareVisualEffectView(material: .underWindowBackground, blendingMode: .behindWindow, state: .active)
+                    .ignoresSafeArea()
+                RadialGradient(
+                    colors: [TareTheme.emerald.opacity(0.11), Color.clear],
+                    center: .topTrailing,
+                    startRadius: 30,
+                    endRadius: 560
+                )
+                .ignoresSafeArea()
                 switch appState.selectedTab {
                 case .overview:
                     OverviewView()
@@ -73,7 +81,7 @@ struct MainContentView: View {
                 }
             }
         }
-        .background(TareTheme.background)
+        .background(Color.clear)
         .sheet(isPresented: $appState.showConfirmCleanSheet) {
             ConfirmCleanupSheet()
                 .environmentObject(appState)
